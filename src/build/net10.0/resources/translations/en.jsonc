@@ -1,0 +1,6 @@
+{
+  "moved.ct": "[purple][Jointeam] [yellow]You have been moved to {0}!",
+  "moved.t": "[purple][Jointeam] [yellow]You have been moved to {0}!",
+  "moved.spec": "[purple][Jointeam] [yellow]You have been moved to {0}!",
+  "already.inteam": "[purple][Jointeam] [red]You already are in {0}!"
+}
