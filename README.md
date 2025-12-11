@@ -14,8 +14,7 @@
 
 <p>✅ Change teams by command</p>
 <p>✅ Configurable commands</p>
-<br>
-<p>⬜ ...</p>
+<p>✅ Autojoining</p>
 
 ---
 
@@ -31,7 +30,10 @@
   "Jointeam": {
     "Ctcommand": "ct",
     "TerroristCommand": "t",
-    "SpecCommand": "spec"
+    "SpecCommand": "spec",
+    "AutoJoin": true,
+    "RespawnAfterJoin": true,
+    "AutoJoinTeam": 3
   }
 }
 ```

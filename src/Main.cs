@@ -3,12 +3,14 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.Commands;
+using SwiftlyS2.Shared.GameEventDefinitions;
+using SwiftlyS2.Shared.Misc;
 using SwiftlyS2.Shared.Players;
 using SwiftlyS2.Shared.Plugins;
 
 namespace Jointeam;
 
-[PluginMetadata(Id = "Jointeam", Version = "1.0.0", Name = "ConnectMessage", Author = "verneri", Description = "Join teams easily via commands")]
+[PluginMetadata(Id = "Jointeam", Version = "1.0.1", Name = "Jointeam", Author = "verneri", Description = "Join teams easily via commands")]
 public partial class Jointeam(ISwiftlyCore core) : BasePlugin(core) {
 
     private PluginConfig _config = null!;
@@ -31,6 +33,8 @@ public partial class Jointeam(ISwiftlyCore core) : BasePlugin(core) {
             .BindConfiguration(ConfigSection);
         var provider = services.BuildServiceProvider();
         _config = provider.GetRequiredService<IOptions<PluginConfig>>().Value;
+
+        Core.GameEvent.HookPost<EventPlayerConnectFull>(OnPlayerConnectFull);
 
         Core.Command.RegisterCommand($"{_config.SpecCommand}", OnSpecCommand);
         Core.Command.RegisterCommand($"{_config.Ctcommand}", OnCTCommand);
@@ -120,6 +124,28 @@ public partial class Jointeam(ISwiftlyCore core) : BasePlugin(core) {
             context.Reply(Core.Localizer["moved.t", Team.T]);
         }
 
+    }
+    public HookResult OnPlayerConnectFull(EventPlayerConnectFull @event)
+    {
+        if(!_config.AutoJoin)
+            return HookResult.Continue;
+        if (@event == null)
+            return HookResult.Continue;
+        var player = @event.Accessor.GetPlayer("userid");
+        if (player == null || !player.IsValid)
+            return HookResult.Continue;
+
+        Core.Scheduler.DelayBySeconds(2, () => {
+
+            int teamnro = _config.AutoJoinTeam;
+            player.ChangeTeam((Team)teamnro);
+            if (_config.RespawnAfterJoin)
+            {
+                player.Respawn();
+            }
+        });
+
+        return HookResult.Continue;
     }
 
 
