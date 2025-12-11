@@ -33,7 +33,7 @@
     "SpecCommand": "spec",
     "AutoJoin": true,
     "RespawnAfterJoin": true,
-    "AutoJoinTeam": 3
+    "AutoJoinTeam": 3   // CT = 3, T = 2, SPEC = 1
   }
 }
 ```
